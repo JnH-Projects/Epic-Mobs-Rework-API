@@ -20,6 +20,25 @@ You never implement these interfaces yourself, so a new method on `EpicMobsAPI` 
 
 ---
 
+## API v2, unchanged (plugin 1.7.0)
+
+No method, event or field changed, so `apiVersion()` stays 2 and the 1.7.0 jar is
+byte-for-byte the 1.6.0 one: the same 19 classes. The release is LuckPerms support, and two
+parts of it are worth knowing when you build on Epic Mobs.
+
+**The companion cap is per player.** Each player's cap can now come from LuckPerms meta
+`epicmobs.companions.max` or an `epicmobs.companions.max.<n>` permission, so
+`companions.max-per-player` in `config.yml` is only the default. Do not read it to predict
+whether a `CompanionSummonEvent` can happen for a given player.
+
+**Raid, arena and boss state is visible as permissions.** With LuckPerms installed, the
+contexts `epicmobs:in-raid`, `epicmobs:in-arena` and `epicmobs:fighting-boss` let an owner
+grant your plugin's permissions only during a fight, and your `hasPermission` checks honour
+that with no Epic Mobs code at all. See
+[Best practices](docs/06-best-practices.md#fight-state-through-permissions).
+
+Artifact: [`releases/1.7.0/EpicMobsRework-api.jar`](releases/1.7.0/EpicMobsRework-api.jar)
+
 ## API v2, unchanged (plugin 1.3.0 to 1.6.0)
 
 No method, event or field changed in these four releases, so `apiVersion()` stays 2 and
