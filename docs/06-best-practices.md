@@ -199,6 +199,37 @@ Order your handler's checks cheapest first, and prefer the narrower query:
 
 ---
 
+## Fight state through permissions
+
+From plugin 1.7.0, with LuckPerms installed, Epic Mobs registers three LuckPerms contexts,
+each `true` or `false` for every online player and refreshed once a second:
+
+| Context | `true` while the player is |
+| --- | --- |
+| `epicmobs:in-raid` | taking part in a running raid |
+| `epicmobs:in-arena` | in a running arena's party, inside its room |
+| `epicmobs:fighting-boss` | close enough to a live boss to see its boss bar |
+
+If all your plugin needs is "only during a raid" or "never near a boss", you do not need
+the API for it. Check an ordinary permission and let the server owner tie it to a context:
+
+```java
+if (!player.hasPermission("myplugin.blink")) {
+    player.sendMessage("You cannot blink right now.");
+    return;
+}
+```
+
+```
+/lp group default permission set myplugin.blink false epicmobs:fighting-boss=true
+```
+
+That keeps the decision with the owner, works the same in both editions, and needs no
+`softdepend` on Epic Mobs. Use the API when you need the raid or the mob itself:
+`getActiveRaid()`, `RaidWaveEvent`, `EpicMobHandle`.
+
+---
+
 ## Checklist before you ship
 
 - [ ] The API jar is `provided` or `compileOnly`, not shaded
