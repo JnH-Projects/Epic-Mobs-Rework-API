@@ -43,10 +43,10 @@
         <dependency>
             <groupId>me.JayMar921</groupId>
             <artifactId>EpicMobsRework</artifactId>
-            <version>1.7.0</version>
+            <version>1.7.1</version>
             <classifier>api</classifier>
             <scope>system</scope>
-            <systemPath>${project.basedir}/../releases/1.7.0/EpicMobsRework-api.jar</systemPath>
+            <systemPath>${project.basedir}/../releases/1.7.1/EpicMobsRework-api.jar</systemPath>
         </dependency>
 
         <!--
