@@ -20,6 +20,16 @@ You never implement these interfaces yourself, so a new method on `EpicMobsAPI` 
 
 ---
 
+## API v2, unchanged (plugin 1.7.2)
+
+No method, event or field changed, so `apiVersion()` stays 2 and the 1.7.2 jar holds the
+same 19 classes as 1.7.1's. The release is an opt-in auto update for Premium copies bought
+on jhprojects.dev, an update notice that links both the site and Spigot, and `/ep update`.
+
+**Nothing for an addon to do.** The auto update only stages a new jar in the server's update
+folder; the plugin keeps running the version it started with until the next restart, so an
+addon never sees the API change under it mid-run. Compile against the newest jar as usual.
+
 ## API v2, unchanged (plugin 1.7.1)
 
 No method, event or field changed, so `apiVersion()` stays 2 and the 1.7.1 jar holds the
