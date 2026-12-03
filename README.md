@@ -55,6 +55,7 @@ See [examples/README.md](examples/README.md) for how to build and run them.
 
 | Plugin | `apiVersion()` | Artifact |
 | --- | --- | --- |
+| 1.7.2 | 2 | [`EpicMobsRework-api.jar`](releases/1.7.2/EpicMobsRework-api.jar) |
 | 1.7.1 | 2 | [`EpicMobsRework-api.jar`](releases/1.7.1/EpicMobsRework-api.jar) |
 | 1.7.0 | 2 | [`EpicMobsRework-api.jar`](releases/1.7.0/EpicMobsRework-api.jar) |
 | 1.6.0 | 2 | [`EpicMobsRework-api.jar`](releases/1.6.0/EpicMobsRework-api.jar) |
