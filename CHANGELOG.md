@@ -20,6 +20,24 @@ You never implement these interfaces yourself, so a new method on `EpicMobsAPI` 
 
 ---
 
+## API v2, unchanged (plugin 1.8.0)
+
+No method, event or field changed, so `apiVersion()` stays 2 and the 1.8.0 jar holds the
+same 19 classes as 1.7.2's. The release adds seasonal mobs and fixes combat, saving and
+Custom Enchantments 3 loot. Three things reach an addon.
+
+**A seasonal mob has no definition to look up.** The mobs that walk in November, in December
+and around Easter fire every event an Epic Mob fires, and `EpicMobHandle` answers for them
+as usual, but `getDefinition(handle.definitionKey())` is empty and `spawn` refuses the key.
+Handle the empty `Optional`. Their item is in the list of `EpicMobLootDropEvent` like any
+other drop, so a listener that clears the list takes it too.
+
+**Ability damage arrives as written.** In the vanilla damage event an ability's hit now
+carries the ability's own amount. It used to be rewritten to the mob's full melee damage.
+
+**A cancelled killing blow is undone.** Cancel an `EntityDamageEvent` that would have killed
+an Epic Mob, at any priority below `MONITOR`, and the mob stays tracked with the health it had.
+
 ## API v2, unchanged (plugin 1.7.2)
 
 No method, event or field changed, so `apiVersion()` stays 2 and the 1.7.2 jar holds the

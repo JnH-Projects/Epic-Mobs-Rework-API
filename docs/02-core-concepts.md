@@ -92,6 +92,10 @@ stable across renames of the display text.
 Identity for a live mob is the **entity UUID**, `EpicMobHandle.id()`. Never the display
 name, which is not unique and is not stable.
 
+A key can also have no definition behind it. Since 1.8.0 the seasonal mobs, which spawn only
+in November, in December and around Easter, are not in any file: their handles and events
+work like every other mob's, `getDefinition(key)` is empty for them and `spawn` refuses them.
+
 ---
 
 ## 4. Two editions
