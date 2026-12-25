@@ -11,7 +11,7 @@ Ten minutes from an empty plugin to a working hook.
 | | |
 | --- | --- |
 | Java | 16 or newer |
-| Server | Spigot, Paper or Folia, 1.16.5 to 26.3 (Folia from plugin 1.3.0) |
+| Server | Spigot, Paper or Folia, 1.16.5 to 26.4 (Folia from plugin 1.3.0) |
 | Runtime | Epic Mobs Rework installed on the server |
 
 You do **not** need the plugin jar to compile. You compile against
