@@ -20,6 +20,23 @@ You never implement these interfaces yourself, so a new method on `EpicMobsAPI` 
 
 ---
 
+## API v2, unchanged (plugin 1.8.1)
+
+No method, event or field changed, so `apiVersion()` stays 2 and the 1.8.1 jar holds the same
+classes as 1.8.0's. The release adds Minecraft 26.4 and fixes raids, spawners, spawning and
+companions. Three things reach an addon.
+
+**An Epic Mob keeps its entity.** The plugin cancels `EntityTransformEvent` for every Epic Mob,
+where it used to cancel only the slime split. A drowning zombie or a freezing skeleton keeps its
+UUID and stays tracked. The exception is reason `UNKNOWN`, which is how Spigot 26.4.1 reports a
+zombie turning into a frostbite: cancelling that crashes the server, so do not cancel it in your
+own listener either.
+
+**Removing a raid boss brings it back.** After `remove(entity)` on the boss of a running raid, the
+next wave places a new one, with a new UUID.
+
+**Raid and arena mobs are not swept.** The population cleanup no longer removes them.
+
 ## API v2, unchanged (plugin 1.8.0)
 
 No method, event or field changed, so `apiVersion()` stays 2 and the 1.8.0 jar holds the
