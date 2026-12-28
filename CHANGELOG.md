@@ -20,6 +20,14 @@ You never implement these interfaces yourself, so a new method on `EpicMobsAPI` 
 
 ---
 
+## API v2, unchanged (plugin 1.8.2)
+
+No method, event or field changed, so `apiVersion()` stays 2 and the 1.8.2 jar holds the same
+classes as 1.8.1's. One fix reaches an addon.
+
+**A dead mob stays dead.** A killed Epic Mob could be picked up again while its body played the
+death animation, so `getEpicMobs()` listed it a second time after its death. It is left alone now.
+
 ## API v2, unchanged (plugin 1.8.1)
 
 No method, event or field changed, so `apiVersion()` stays 2 and the 1.8.1 jar holds the same
