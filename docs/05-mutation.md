@@ -137,6 +137,9 @@ boolean removed = api.remove(entity);
 
 Returns false when the entity is not an Epic Mob, or in Lite.
 
+Removing a running raid's boss does not end the raid. From plugin 1.8.1 the next wave puts the
+boss down again; up to 1.8.0 the raid waited for the removed one until its timer ran out.
+
 To kill one properly, damage the entity through Bukkit and let Epic Mobs handle the death
 the way it handles every other:
 
